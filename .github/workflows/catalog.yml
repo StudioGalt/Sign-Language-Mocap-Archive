@@ -49,3 +49,73 @@ jobs:
             git commit -m "Update catalog"
             git push
           fi
+
+      - name: Check repository size
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+        run: |
+          python - <<'PY'
+          import os
+          import subprocess
+
+          repo = os.environ["REPO"]
+          res = subprocess.run(
+              ["gh", "api", f"repos/{repo}", "--jq", ".size"],
+              capture_output=True,
+              text=True,
+          )
+          if res.returncode != 0 or not res.stdout.strip().isdigit():
+              print("::warning::Could not query repository size from GitHub API.")
+              raise SystemExit(0)
+
+          size_kib = int(res.stdout.strip())
+          gb = size_kib * 1024 / 1_000_000_000
+          gib = size_kib / (1024 * 1024)
+          target_gb = 98.0
+          remaining = max(0.0, target_gb - gb)
+
+          if gb >= target_gb:
+              status = "MIGRATE NOW (>= 98 GB target)"
+              print(
+                  f"::error::Repository size is {gb:.2f} GB ({gib:.2f} GiB) — "
+                  f"reached the 98 GB Hugging Face migration target (GitHub hard limit: 100 GB)."
+              )
+          elif gb >= 95.0:
+              status = "WARNING (>= 95 GB)"
+              print(
+                  f"::warning::Repository size is {gb:.2f} GB ({gib:.2f} GiB) — "
+                  f"crossed 95 GB threshold ({remaining:.2f} GB left before 98 GB Hugging Face migration target)."
+              )
+          elif gb >= 90.0:
+              status = "WARNING (>= 90 GB)"
+              print(
+                  f"::warning::Repository size is {gb:.2f} GB ({gib:.2f} GiB) — "
+                  f"crossed 90 GB threshold ({remaining:.2f} GB left before 98 GB Hugging Face migration target)."
+              )
+          elif gb >= 85.0:
+              status = "WARNING (>= 85 GB)"
+              print(
+                  f"::warning::Repository size is {gb:.2f} GB ({gib:.2f} GiB) — "
+                  f"crossed 85 GB threshold ({remaining:.2f} GB left before 98 GB Hugging Face migration target)."
+              )
+          else:
+              status = "OK (< 85 GB)"
+              print(
+                  f"::notice::Repository size: {gb:.2f} GB ({gib:.2f} GiB) — "
+                  f"{remaining:.2f} GB remaining before 98 GB Hugging Face migration target."
+              )
+
+          summary = (
+              "### Repository Size Monitor\n\n"
+              "| Metric | Value |\n"
+              "|---|---|\n"
+              f"| Current size | **{gb:.2f} GB** ({gib:.2f} GiB) |\n"
+              f"| Status | {status} |\n"
+              f"| Warning thresholds | 85 GB, 90 GB, 95 GB |\n"
+              f"| Hugging Face migration target | 98 GB ({remaining:.2f} GB remaining) |\n"
+              f"| GitHub hard cap | 100 GB |\n"
+          )
+          with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+              fh.write(summary + "\n")
+          PY

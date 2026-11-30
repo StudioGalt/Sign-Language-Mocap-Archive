@@ -1,0 +1,229 @@
+# Cuts a monthly GitHub release on the 1st of each month if new or updated
+# motions have been added since the previous release, then builds the download
+# packs, publishes them to Hugging Face, and refreshes the gallery.
+#
+# Because releases created with GITHUB_TOKEN do not automatically trigger
+# "on: release" workflows, this workflow calls packs.yml, huggingface.yml and
+# pages.yml directly via workflow_call.
+#
+# To run or test by hand: Actions > Monthly release > Run workflow.
+name: Monthly release
+
+on:
+  schedule:
+    # 1st of every month at 12:00 UTC
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+    inputs:
+      tag:
+        description: "Release tag to create (default: today's UTC date, YYYY-MM-DD)"
+        required: false
+        default: ""
+      force:
+        description: "Create a release even if no motions were added since the last release"
+        type: boolean
+        required: false
+        default: false
+      dry_run:
+        description: "Preview release notes without creating a release or building packs"
+        type: boolean
+        required: false
+        default: false
+
+permissions:
+  contents: write
+  pages: write
+  id-token: write
+
+concurrency:
+  group: monthly-release
+  cancel-in-progress: false
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    outputs:
+      created: ${{ steps.create.outputs.created || 'false' }}
+      tag: ${{ steps.create.outputs.tag || '' }}
+    steps:
+      - uses: actions/checkout@v7
+        with:
+          ref: ${{ github.event.repository.default_branch || 'main' }}
+          filter: blob:none
+          sparse-checkout-cone-mode: false
+          sparse-checkout: |
+            /tools/
+            /catalog/
+            /CITATION.cff
+
+      - uses: actions/setup-python@v7
+        with:
+          python-version: "3.12"
+
+      - name: Check for new motions and build release notes
+        id: check
+        env:
+          GH_TOKEN: ${{ github.token }}
+          REPO: ${{ github.repository }}
+          INPUT_TAG: ${{ inputs.tag }}
+          FORCE: ${{ inputs.force == true }}
+          DRY_RUN: ${{ inputs.dry_run == true }}
+        run: |
+          python - <<'PY'
+          import csv
+          import datetime as dt
+          import json
+          import os
+          import subprocess
+          import sys
+          from pathlib import Path
+
+          sys.path.insert(0, str(Path("tools").resolve()))
+          import whats_new
+
+          repo = os.environ["REPO"]
+          force = os.environ["FORCE"].lower() == "true"
+          dry_run = os.environ["DRY_RUN"].lower() == "true"
+          today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+          tag = os.environ["INPUT_TAG"].strip() or today
+
+          def write_output(key: str, value: str) -> None:
+              with open(os.environ["GITHUB_OUTPUT"], "a", encoding="utf-8") as fh:
+                  fh.write(f"{key}={value}\n")
+
+          def append_summary(text: str) -> None:
+              with open(os.environ["GITHUB_STEP_SUMMARY"], "a", encoding="utf-8") as fh:
+                  fh.write(text + "\n")
+
+          # Fail cleanly if the target release tag already exists.
+          exists = subprocess.run(
+              ["gh", "release", "view", tag, "--repo", repo],
+              stdout=subprocess.DEVNULL,
+              stderr=subprocess.DEVNULL,
+          )
+          if exists.returncode == 0:
+              sys.exit(f"Release {tag} already exists.")
+
+          # Look up the latest release so we only include motions added since then.
+          prev_tag = ""
+          since = ""
+          res = subprocess.run(
+              ["gh", "api", f"repos/{repo}/releases/latest"],
+              capture_output=True,
+              text=True,
+          )
+          if res.returncode == 0:
+              rel = json.loads(res.stdout)
+              prev_tag = rel.get("tag_name", "")
+              try:
+                  dt.date.fromisoformat(prev_tag)
+                  since = prev_tag
+              except ValueError:
+                  pub = rel.get("published_at", "")
+                  if len(pub) >= 10:
+                      since = pub[:10]
+
+          with open("catalog/catalog.csv", newline="", encoding="utf-8") as fh:
+              rows = list(csv.DictReader(fh))
+
+          described = whats_new.describe(rows)
+          added = [it for it in described if not since or it["added"] > since]
+
+          if not added and not force:
+              msg = f"No new or updated motions added since {prev_tag or 'the last release'}; skipping monthly release."
+              print(f"::notice::{msg}")
+              append_summary(f"## Monthly release skipped\n\n{msg}\n")
+              write_output("should_release", "false")
+              write_output("tag", tag)
+              sys.exit(0)
+
+          if since:
+              notes = whats_new.release_notes(rows, since)
+          else:
+              notes = f"**{len(added)} motions** included in release {tag}.\n"
+
+          notes = notes.rstrip() + (
+              "\n\n---\n\n"
+              "Download packs (Unreal, MetaHuman, Mixamo, Rigify, glTF, and Blender) "
+              "are built and attached automatically after this release is published, "
+              "and mirrored to Hugging Face.\n"
+          )
+
+          notes_path = Path(os.environ["RUNNER_TEMP"]) / "release-notes.md"
+          notes_path.write_text(notes, encoding="utf-8")
+
+          mode = " (dry run)" if dry_run else ""
+          append_summary(
+              f"## Monthly release `{tag}`{mode}\n\n"
+              f"- Previous release: `{prev_tag or 'none'}`\n"
+              f"- Motions since previous release: **{len(added)}**\n\n"
+              f"{notes}"
+          )
+          write_output("should_release", "true")
+          write_output("tag", tag)
+          PY
+
+      - name: Update CITATION.cff and publish GitHub release
+        id: create
+        if: steps.check.outputs.should_release == 'true' && inputs.dry_run != true
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ steps.check.outputs.tag }}
+          BRANCH: ${{ github.event.repository.default_branch || 'main' }}
+        run: |
+          python - <<'PY'
+          import datetime as dt
+          import os
+          import re
+          from pathlib import Path
+
+          tag = os.environ["TAG"]
+          today = dt.datetime.now(dt.timezone.utc).date().isoformat()
+          try:
+              dt.date.fromisoformat(tag)
+              released = tag
+          except ValueError:
+              released = today
+
+          cff = Path("CITATION.cff")
+          text = cff.read_text(encoding="utf-8")
+          text = re.sub(r'^version:.*$', f'version: "{tag}"', text, flags=re.MULTILINE)
+          text = re.sub(r'^date-released:.*$', f'date-released: "{released}"', text, flags=re.MULTILINE)
+          cff.write_text(text, encoding="utf-8")
+          PY
+
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add CITATION.cff
+          if ! git diff --cached --quiet; then
+            git commit -m "Release $TAG"
+            git push origin "HEAD:$BRANCH"
+          fi
+
+          gh release create "$TAG" \
+            --target "$BRANCH" \
+            --title "$TAG" \
+            --notes-file "$RUNNER_TEMP/release-notes.md"
+
+          echo "created=true" >> "$GITHUB_OUTPUT"
+          echo "tag=$TAG" >> "$GITHUB_OUTPUT"
+
+  packs:
+    needs: release
+    if: needs.release.outputs.created == 'true'
+    uses: ./.github/workflows/packs.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+
+  huggingface:
+    needs: [release, packs]
+    if: needs.release.outputs.created == 'true'
+    uses: ./.github/workflows/huggingface.yml
+    with:
+      tag: ${{ needs.release.outputs.tag }}
+    secrets: inherit
+
+  pages:
+    needs: [release, packs]
+    if: needs.release.outputs.created == 'true'
+    uses: ./.github/workflows/pages.yml
