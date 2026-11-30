@@ -12,15 +12,16 @@ Hello, this is Studio Galt. Since 2020 we have been recording motion capture, pr
 **Please don't clone the whole repository.** It's about 45 GB. Instead:
 
 - **One sign:** use **Download all files (zip)** on its page in the [gallery](https://studiogalt.github.io/Sign-Language-Mocap-Archive/).
-- **Every sign for one program** (Unreal, MetaHuman, Mixamo, Rigify, glTF or Blender): get the [download packs](#packs) from the [latest release](../../releases/latest) or from [Hugging Face](https://huggingface.co/datasets/StudioGaltMocap/sign-language-mocap-archive).
+- **Every sign for one program** (Unreal, MetaHuman, Mixamo, Rigify, glTF, JSON poses or Blender): get the [download packs](#packs) from the [latest release](../../releases/latest) or from [Hugging Face](https://huggingface.co/datasets/StudioGaltMocap/sign-language-mocap-archive).
 - **A few folders with git:** use a [sparse checkout](#folders).
 
 1. [Quick start](#quick_start)
 2. [Finding a sign](#finding)
 3. [Downloading](#downloading): [packs](#packs), or [only the folders you need](#folders)
 4. [What's in a motion folder](#motion_folder)
-5. [Reporting an error or requesting a sign](#errors)
-6. [FAQ](Documentation/FAQ.md)
+5. [Reporting an error, auditing, or requesting a sign](#errors)
+6. [Built with this archive](#showcase)
+7. [FAQ](Documentation/FAQ.md)
 
 <a name="quick_start"></a>
 ## Quick start
@@ -35,9 +36,37 @@ Hello, this is Studio Galt. Since 2020 we have been recording motion capture, pr
 | Blender Rigify | `… Rigify APose.fbx` / `… Rigify TPose.fbx` |
 | Unreal Engine 5 | `… Manny` / `… Quinn` / `… MetaHuman` FBX (newer motions) or `… No Mesh UE Mannequin.fbx` (older) |
 | Mixamo-compatible rigs, Unity | `… No Mesh Mixamo.fbx` or `… Mixamo TPose.fbx` |
-| Research / your own retargeting | `… No Mesh Full.fbx` (every bone), or the raw take in *FBX Files/Original* or *Raw Mocap* |
+| Web (Three.js, Babylon.js, Godot) | `gltf` (`.glb`) or `json` (compact bone quaternions) [download pack](#packs) |
+| ML / Python / custom retargeting | `json` [download pack](#packs), `… No Mesh Full.fbx` (every bone), or the raw take in *FBX Files/Original* or *Raw Mocap* |
 
 Not every motion has every file. The file set changed over the years (see [Folder layouts](#layouts)), and the catalog lists exactly what each motion has.
+
+### Web & ML quick start
+
+Play a sign from the `gltf` pack onto any Mixamo-rigged avatar in **Three.js**:
+
+```js
+import { GLTFLoader } from "three/addons/loaders/GLTFLoader.js";
+const loader = new GLTFLoader();
+const { animations } = await loader.loadAsync("SG ASL Cabinet 2025-2-12 No Mesh Mixamo.glb");
+const mixer = new THREE.AnimationMixer(avatarRoot);
+mixer.clipAction(animations[0]).play();
+```
+
+Load the catalog and download the compact `json` pose pack (~50 KB/sign zipped) in **Python**:
+
+```python
+from datasets import load_dataset
+from huggingface_hub import hf_hub_download
+
+catalog = load_dataset("StudioGaltMocap/sign-language-mocap-archive", "catalog", split="train")
+current = catalog.filter(lambda r: r["status"] == "current")
+zip_path = hf_hub_download(
+    "StudioGaltMocap/sign-language-mocap-archive",
+    "packs/SLMA-<release-tag>-json.zip",
+    repo_type="dataset",
+)
+```
 
 <a name="finding"></a>
 ## Finding a sign
@@ -54,6 +83,7 @@ Useful columns:
 | `folder` | Where it lives in the repo |
 | `layout` | Which [folder layout](#layouts) it uses |
 | `rig`, `blender_version` | Galtis rig version and Blender version it was made with |
+| `frame_count`, `handedness` | Final frame count (when a `Framelog.txt` is present) and `1H` / `2H` handedness when known |
 | `raw_mocap_file` | The raw take it was cleaned from, when known |
 | `raw_mocap_source` | How that link was found: `readme` (the ReadMe's Original Motion), `bundled` (the copy in *FBX Files/Original*), or `name match` (a Raw Mocap file with the sign's name, used only when the ReadMe doesn't name a take; where both a plain and a `_frames_` cut exist it is a best guess) |
 | `keypose_frames` | Key pose frame numbers from the ReadMe |
@@ -80,6 +110,7 @@ For every sign in one program, use the packs. Each [release](../../releases/late
 | `mixamo` | Mixamo skeleton, also for Unity Humanoid |
 | `rigify` | Blender Rigify, A-pose and T-pose (signs from 2025) |
 | `gltf` | glTF binary (`.glb`) on the Mixamo skeleton, for three.js, Babylon.js, Godot and other web or glTF tools: skeleton and animation only, hands included, no face |
+| `json` | Compact JSON pose sequences (`.json`) on the Mixamo skeleton: bone hierarchy, rest pose, Hips translation and per-frame `[x, y, z, w]` quaternions in Y-up space (~50 KB/sign zipped), for mobile/web players and ML pipelines |
 | `blender` | The full Galtis skeleton (newest signs: the Mesh FBX), plus the Galtis rig as a separate file |
 
 Big packs are split into parts by letter (e.g. `SLMA-2026-11-11-blender-part1-A-C.zip`; fingerspelling comes last, in a part ending `-Fingerspelling`). Each zip has a README and an `index.csv` of the signs inside, and `SLMA-<release>-pack-index.csv` on the release page says which zip holds each sign. Packs hold only the current version of each sign, with no videos or raw takes; for those, download the [motion folders](#folders).
@@ -133,13 +164,22 @@ The layout has improved over time. Older folders are left as they were so existi
 | v5 | Jan 2026 – now | Adds *FBX Files/Original* (raw take), MetaHuman FBX and *Poses/CSV*; Mini, UEPlus and the pose .blend libraries are no longer included |
 
 <a name="errors"></a>
-## Reporting an error or requesting a sign
+## Reporting an error, auditing, or requesting a sign
 
-If a sign is wrong or a file doesn't load, please [open an issue](../../issues/new/choose) using the **Sign correction** or **File problem** template. Corrections are re-recorded under a new date ([FAQ](Documentation/FAQ.md#general_faq), question 12), and the catalog marks the old one as superseded.
+If a sign is wrong or a file doesn't load, please [open an issue](../../issues/new/choose) using the **Sign correction** or **File problem** template (or click the pre-filled links directly on any sign's page in the [gallery](https://studiogalt.github.io/Sign-Language-Mocap-Archive/)). Corrections are re-recorded under a new date ([FAQ](Documentation/FAQ.md#general_faq), question 12), and the catalog marks the old one as superseded.
+
+Fluent or Deaf ASL signer? You can help verify signs using the **Verify / audit a sign** button on any sign in the gallery (or the **Verify / audit a sign** issue template). Verified signs are credited in the motion's `ReadMe.txt` and marked as audited in the catalog and gallery.
 
 Missing a sign? Use the **Request a sign** template, or add a 👍 to an [existing request](../../issues?q=is%3Aissue%20is%3Aopen%20label%3A%22sign%20request%22%20sort%3Areactions-%2B1-desc). The most-wanted signs are recorded first.
 
-Questions, ideas, or something you've made with the archive? Post it in [Discussions](../../discussions). To help with the scripts, documentation or motions, see [CONTRIBUTING](.github/CONTRIBUTING.md).
+<a name="showcase"></a>
+## Built with this archive
+
+Projects, tools, and research powered by these motions:
+
+- **Live Speech-to-ASL 3D Translator** — real-time browser speech-to-ASL avatar player using ~2,500 signs from the archive ([Discussion #33](../../discussions/33))
+
+Made something with the archive? Share it in [Discussions](../../discussions) to be added here. To help with the scripts, documentation or motions, see [CONTRIBUTING](.github/CONTRIBUTING.md).
 
 Every sign has its own page you can link to, for example [Cabinet](https://studiogalt.github.io/Sign-Language-Mocap-Archive/sign/cabinet-2025-2-12/). Use **Copy link** in the gallery to get it.
 

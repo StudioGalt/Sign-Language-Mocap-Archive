@@ -1,0 +1,51 @@
+name: Verify / audit a sign
+description: Confirm that a motion accurately shows the ASL sign so it can be marked audited in the archive
+title: "[Audit] "
+labels: ["sign audit"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        Thank you for helping audit the archive. Verified signs are recorded in the motion's `ReadMe.txt` (`Audited by:`) and shown as audited in the catalog and gallery.
+        If the sign needs to be re-recorded instead, please use the **Sign correction** template.
+  - type: input
+    id: folder
+    attributes:
+      label: Motion
+      description: The folder name, catalog `id`, or gallery link
+      placeholder: SG ASL Cabinet 2025-2-12
+    validations:
+      required: true
+  - type: dropdown
+    id: result
+    attributes:
+      label: Assessment
+      options:
+        - Accurate — ready to mark as audited
+        - Accurate regional / alternate variant (note below)
+        - Needs correction (please note what should change)
+    validations:
+      required: true
+  - type: dropdown
+    id: background
+    attributes:
+      label: Your ASL background
+      options:
+        - Deaf / Hard of Hearing signer
+        - CODA / heritage signer
+        - Certified interpreter or ASL teacher
+        - Fluent signer
+        - Prefer not to say
+    validations:
+      required: true
+  - type: input
+    id: credit
+    attributes:
+      label: Name or handle for "Audited by:" (optional)
+      description: Leave blank to use your GitHub username, or write "Anonymous" if you prefer not to be named.
+      placeholder: "@username or name"
+  - type: textarea
+    id: notes
+    attributes:
+      label: Notes (optional)
+      description: Any context on regional usage, facial expression, or gloss nuances.

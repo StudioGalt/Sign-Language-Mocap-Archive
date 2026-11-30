@@ -46,6 +46,10 @@ FRAME_RE = re.compile(r"^\s*Frame:\s*(\d+)\s*$")
 SHAPEKEY_RE = re.compile(r"^\s*\d+\.\s*(\S+)\s*$", re.M)
 SHAPEKEY_FRAME_RE = re.compile(r"^\s*Frame:\s*\d+,\s*Value:\s*([-\d.eE]+)\s*$")
 BLINK_RE = re.compile(r"^EyesClose[LR]_", re.I)  # EyesCloseL_AU43_L and EyesCloseL_AU43L both occur
+NEW_RANGE_RE = re.compile(r"New (?:Frame )?Range:\s*(\d+)\s*-\s*(\d+)")
+NEW_LENGTH_RE = re.compile(r"New Length:\s*(\d+)\s*frames")
+FRAME_RANGE_RE = re.compile(r"Frame Range:\s*(\d+)\s*-\s*(\d+)")
+HANDEDNESS_RE = re.compile(r"\b(1H|2H)\b", re.I)
 
 # Friendly column names for the file types people ask for most. Any other file
 # type still shows up in the "files" column, so nothing is hidden.
@@ -208,6 +212,28 @@ def parse_shapekeys(text: str) -> list[str]:
             except ValueError:
                 pass
     return animated
+
+
+def parse_framelog(text: str) -> tuple[str, str]:
+    """Return (frame_count, handedness_hint) from a Framelog.txt file."""
+    if not text:
+        return "", ""
+    frames = ""
+    ranges = NEW_RANGE_RE.findall(text)
+    if ranges:
+        start, end = ranges[-1]
+        frames = str(int(end) - int(start) + 1)
+    else:
+        lengths = NEW_LENGTH_RE.findall(text)
+        if lengths:
+            frames = str(int(lengths[-1]))
+        else:
+            orig = FRAME_RANGE_RE.findall(text)
+            if orig:
+                start, end = orig[-1]
+                frames = str(int(end) - int(start) + 1)
+    handedness = "1H" if "Hold Off Hand (" in text else ""
+    return frames, handedness
 
 
 def sign_key(name: str) -> str:
@@ -397,8 +423,11 @@ def main(argv=None) -> int:
 
         readme_path = next((f for f in rel if f.endswith("ReadMe.txt")), None)
         shapekey_path = next((f for f in rel if f.endswith("ShapeKeys.txt")), None)
+        framelog_path = next((f for f in rel if f.endswith("Framelog.txt")), None)
         info = parse_readme(reader.read(f"{folder}/{readme_path}")) if readme_path else parse_readme("")
         shapekey_text = reader.read(f"{folder}/{shapekey_path}") if shapekey_path else ""
+        framelog_text = reader.read(f"{folder}/{framelog_path}") if framelog_path else ""
+        frame_count, fl_handedness = parse_framelog(framelog_text)
         animated = parse_shapekeys(shapekey_text)
         # The 2023 ShapeKeys files are an unlabeled grid of numbers, so the face can't be read from them.
         labeled = bool(SHAPEKEY_RE.search(shapekey_text)) if shapekey_text else False
@@ -419,6 +448,8 @@ def main(argv=None) -> int:
 
         motion_id = re.sub(r" Upload$", "", folder_name)
         display = fix_by_id.get(motion_id) or fix_by_name.get(name.lower()) or name
+        hd_match = HANDEDNESS_RE.search(display) or HANDEDNESS_RE.search(name)
+        handedness = hd_match.group(1).upper() if hd_match else fl_handedness
         row = {
             "id": motion_id,
             "collection": collection,
@@ -434,6 +465,8 @@ def main(argv=None) -> int:
             "layout": layout_version(rel),
             "rig": info["rig"],
             "blender_version": info["blender_version"],
+            "frame_count": frame_count,
+            "handedness": handedness,
             "original_motion": info["original_motion"],
             "raw_mocap_file": raw,
             "raw_mocap_source": raw_source,

@@ -13,7 +13,7 @@ on:
         description: "Release tag to attach the packs to (e.g. 2026-11-11)"
         required: true
       only:
-        description: "Optional: build only these packs (space-separated: unreal metahuman mixamo rigify gltf blender)"
+        description: "Optional: build only these packs (space-separated: unreal metahuman mixamo rigify gltf json blender)"
         required: false
         default: ""
   workflow_call:
@@ -23,7 +23,7 @@ on:
         type: string
         required: true
       only:
-        description: "Optional: build only these packs (space-separated: unreal metahuman mixamo rigify gltf blender)"
+        description: "Optional: build only these packs (space-separated: unreal metahuman mixamo rigify gltf json blender)"
         type: string
         required: false
         default: ""
@@ -63,9 +63,9 @@ jobs:
         with:
           python-version: "3.13"
 
-      # Blender's Python module, for converting the Mixamo FBX files of the glTF pack.
+      # Blender's Python module, for converting the Mixamo FBX files of the glTF and JSON packs.
       - name: Install Blender (bpy)
-        if: env.ONLY == '' || contains(env.ONLY, 'gltf')
+        if: env.ONLY == '' || contains(env.ONLY, 'gltf') || contains(env.ONLY, 'json')
         run: |
           sudo apt-get update -qq
           # Libraries bpy may need; names vary between Ubuntu versions, so a missing one isn't fatal.

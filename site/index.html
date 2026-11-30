@@ -287,7 +287,7 @@
 (() => {
   const PAGE = 48;
   const PACK_NAMES = { blender: "Blender (Galtis)", unreal: "Unreal Engine", metahuman: "MetaHuman",
-    mixamo: "Mixamo and Unity", rigify: "Blender Rigify", gltf: "glTF (web)" };
+    mixamo: "Mixamo and Unity", rigify: "Blender Rigify", gltf: "glTF (web)", json: "JSON poses (web / ML)" };
   const GROUP_ORDER = ["Blender and Galtis", "Unreal Engine", "Mixamo and Unity", "Blender Rigify",
     "Research", "Raw take", "Key poses", "Video and notes", "Other files"];
   const reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -446,6 +446,8 @@
     add("Rig", m.rig);
     add("Blender", m.bv);
     add("Key poses", m.kp ? String(m.kp) : "");
+    add("Length", m.fr && m.dur ? `${m.dur}s (${m.fr} frames)` : m.fr ? `${m.fr} frames` : "");
+    add("Handedness", m.hd);
     add("Audited by", m.au);
     const keys = (m.sk || "").split(" ").filter(Boolean);
     const facial = keys.filter((k) => !/^EyesClose[LR]_/i.test(k)).map((k) => k.replace(/_AU\d+.*$/, "").replace(/_/g, " "));
@@ -464,7 +466,9 @@
       notice.append(p);
     }
 
+    const audit = `https://github.com/${DATA.repo}/issues/new?template=sign-audit.yml&folder=${encodeURIComponent(m.i)}&title=${encodeURIComponent("[Audit] " + m.n)}`;
     const issue = `https://github.com/${DATA.repo}/issues/new?template=sign-correction.yml&folder=${encodeURIComponent(m.i)}&title=${encodeURIComponent("[Sign] " + m.n)}`;
+    const fileIssue = `https://github.com/${DATA.repo}/issues/new?template=file-problem.yml&folder=${encodeURIComponent(m.i)}&title=${encodeURIComponent("[File] " + m.n)}`;
     const rename = nameUrl(m);
     const copyBtn = el("button", { type: "button", text: "Copy git command" });
     copyBtn.addEventListener("click", async () => {
@@ -483,7 +487,9 @@
       el("a", { href: tree(m.f), target: "_blank", rel: "noopener", text: "Open on GitHub" }),
       linkBtn,
       copyBtn,
-      el("a", { href: issue, target: "_blank", rel: "noopener", text: "Report a problem" }),
+      el("a", { href: audit, target: "_blank", rel: "noopener", text: "Verify / audit sign" }),
+      el("a", { href: issue, target: "_blank", rel: "noopener", text: "Report sign error" }),
+      el("a", { href: fileIssue, target: "_blank", rel: "noopener", text: "Report file problem" }),
       el("a", { href: rename, target: "_blank", rel: "noopener", text: "Suggest a better name" }));
 
     const files = $("dfiles");

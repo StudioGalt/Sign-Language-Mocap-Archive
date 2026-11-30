@@ -75,6 +75,19 @@ PACKS = {
                  "Mixamo export are left out.",
         "groups": [["Mixamo TPose.fbx"], ["No Mesh Mixamo.fbx"]],
         "convert": ".glb",
+        "script": "fbx_to_glb.py",
+    },
+    "json": {
+        "title": "JSON poses (web and ML)",
+        "about": "Compact JSON pose sequences (.json) on the Mixamo skeleton, for Three.js, "
+                 "Babylon.js, mobile web apps, and Python/ML pipelines. Each file holds the "
+                 "bone hierarchy, bind/rest pose, Hips translation, and per-frame quaternions "
+                 "([x, y, z, w] in Y-up glTF/Three.js space, rounded to 4 decimals). "
+                 "Hands and fingers are included; facial animation is not. Signs without a "
+                 "Mixamo export are left out.",
+        "groups": [["Mixamo TPose.fbx"], ["No Mesh Mixamo.fbx"]],
+        "convert": ".json",
+        "script": "fbx_to_json.py",
     },
     "blender": {
         "title": "Blender (Galtis)",
@@ -196,12 +209,13 @@ translation. If a sign looks wrong, please report it with the
 """
 
 
-def convert_batch(batch, clone: Path, ext: str, blender: list[str]) -> set[str]:
-    """Convert the batch's files in place (x.fbx -> x.glb). Returns the repo paths that failed."""
+def convert_batch(batch, clone: Path, ext: str, blender: list[str],
+                  script_name: str = "fbx_to_glb.py") -> set[str]:
+    """Convert the batch's files in place (e.g. x.fbx -> x.glb / x.json). Returns failed repo paths."""
     pairs = clone / "_convert.tsv"
     pairs.write_text("".join(f"{clone / p}\t{clone / (p[:-4] + ext)}\t{row['id']}\n"
                              for row, paths in batch for p in paths), encoding="utf-8")
-    script = str(Path(__file__).resolve().with_name("fbx_to_glb.py"))
+    script = str(Path(__file__).resolve().with_name(script_name))
     cmd = ([*blender, "-b", "--python", script, "--", str(pairs)] if "blender" in Path(blender[0]).name.lower()
            else [*blender, script, str(pairs)])
     subprocess.run(cmd, check=True, stdout=subprocess.DEVNULL)
@@ -245,7 +259,8 @@ def build_pack(key, items, tag, outdir: Path, fetcher: Fetcher, max_bytes: int, 
         batch = items[start:start + batch_files]
         clone = fetcher.fetch([p for _, paths in batch for p in paths])
         try:
-            failed = convert_batch(batch, clone, ext, blender or [sys.executable]) if ext else set()
+            script_name = spec.get("script", "fbx_to_glb.py")
+            failed = convert_batch(batch, clone, ext, blender or [sys.executable], script_name) if ext else set()
             skipped += sorted(failed)
             for row, paths in batch:
                 paths = [p for p in paths if p not in failed]

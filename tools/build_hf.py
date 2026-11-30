@@ -41,6 +41,7 @@ PACK_TEXT = {
     "mixamo": "Mixamo skeleton, also for Unity Humanoid",
     "rigify": "Blender Rigify, A-pose and T-pose (signs from 2025)",
     "gltf": "glTF binary (.glb) on the Mixamo skeleton, for three.js, Babylon.js and other web tools",
+    "json": "Compact JSON pose sequences (.json) on the Mixamo skeleton, for web players and Python/ML pipelines",
     "blender": "The full Galtis skeleton (newest signs: the Mesh FBX)",
 }
 
@@ -142,7 +143,7 @@ This dataset holds the catalog and the download packs of release **{tag}**. The 
 | `catalog/pack-index.csv` | | Which pack zip holds each motion's file |
 {chr(10).join(pack_rows)}
 
-The packs hold the current version of each sign only, as FBX, without videos or raw takes ({gb(total)} in all). Big packs are split into parts by letter; each zip has a README and an `index.csv` of the signs inside.
+The packs hold the current version of each sign only, without videos or raw takes ({gb(total)} in all). Big packs are split into parts by letter; each zip has a README and an `index.csv` of the signs inside.
 
 ## Using it
 
@@ -178,6 +179,7 @@ To get a single sign, copy its `folder` from the catalog and download that folde
 | `status` | `current`, or `superseded` when the motion was re-made under a newer date (`superseded_by` says which) |
 | `folder` | Where the motion lives in the GitHub repository |
 | `rig`, `blender_version` | Galtis rig and Blender version it was made with |
+| `frame_count`, `handedness` | Final frame count (when logged in `Framelog.txt`) and `1H` / `2H` handedness when known |
 | `raw_mocap_file`, `raw_mocap_source` | The raw take it was cleaned from, and how that link was found |
 | `keypose_count`, `keypose_frames` | Key poses marked in the motion |
 | `facial_animation` | Whether face shape keys move beyond blinking |

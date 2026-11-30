@@ -58,7 +58,8 @@ PREVIEW_ORDER = [r" CC\.mp4$", r"Captions\.webm$", r"\.mp4$", r"\.webm$"]
 SOFTWARE = {"blender": "Blender", "unreal": "Unreal Engine", "mixamo": "Mixamo and Unity", "rigify": "Rigify"}
 DEFAULT_REPO = "StudioGalt/Sign-Language-Mocap-Archive"
 PACK_NAMES = {"blender": "Blender (Galtis)", "unreal": "Unreal Engine", "metahuman": "MetaHuman",
-              "mixamo": "Mixamo and Unity", "rigify": "Blender Rigify", "gltf": "glTF (web)"}
+              "mixamo": "Mixamo and Unity", "rigify": "Blender Rigify", "gltf": "glTF (web)",
+              "json": "JSON poses (web / ML)"}
 
 
 def release_packs(repo: str, release: str) -> dict | None:
@@ -186,7 +187,8 @@ def collect_motions(root: Path, catalog_rows: list | None = None) -> list[dict]:
         if r["status"] != "current":
             rec["old"] = r["superseded_by"] or 1
         for key, col in (("rig", "rig"), ("bv", "blender_version"), ("raw", "raw_mocap_file"),
-                         ("kp", "keypose_count"), ("sk", "animated_shape_keys")):
+                         ("kp", "keypose_count"), ("sk", "animated_shape_keys"),
+                         ("fr", "frame_count"), ("dur", "duration_sec"), ("hd", "handedness")):
             if r.get(col) not in ("", None, 0, "0"):
                 rec[key] = r[col]
         if r.get("audited") == "yes":
@@ -249,6 +251,9 @@ SIGN_PAGE = """<!DOCTYPE html>
     <a class="primary" href="../../#sign={hash}">Open in the gallery</a>
     <a href="{zip}">Download all files (zip)</a>
     <a href="{folder}">Open on GitHub</a>
+    <a href="{audit}">Verify / audit sign</a>
+    <a href="{correction}">Report sign error</a>
+    <a href="{file_problem}">Report file problem</a>
     <a href="{rename}">Suggest a better name</a>
   </div>
   <p>{desc}</p>
@@ -284,6 +289,8 @@ def write_sign_pages(out: Path, motions: list[dict], repo: str, branch: str, bas
                 + (f": FBX for {', '.join(software[:-1]) + ' and ' + software[-1] if len(software) > 1 else software[0]}" if software else "")
                 + ", with video and key poses. Free to use for anything under CC0.")
         facts = ", ".join(x for x in [f"Recorded {m['d']}" if m["d"] else "",
+                                      f"{m['fr']} frames" if m.get("fr") else "",
+                                      m.get("hd", ""),
                                       f"recorded as “{m['rn']}”" if m.get("rn") else "", m.get("rig", ""),
                                       f"audited by {m['au']}" if m.get("au") else ""] if x)
         thumb = f"{base_url}thumbs/{m['u']}.jpg" if m.get("th") else ""
@@ -318,6 +325,12 @@ def write_sign_pages(out: Path, motions: list[dict], repo: str, branch: str, bas
             hash=quote(m["i"]),
             zip=html.escape(f"https://downgit.github.io/#/home?url={quote(folder_url, safe='')}"),
             folder=html.escape(folder_url),
+            audit=html.escape(f"https://github.com/{repo}/issues/new?template=sign-audit.yml"
+                              f"&folder={quote(m['i'])}&title={quote('[Audit] ' + m['n'])}"),
+            correction=html.escape(f"https://github.com/{repo}/issues/new?template=sign-correction.yml"
+                                   f"&folder={quote(m['i'])}&title={quote('[Sign] ' + m['n'])}"),
+            file_problem=html.escape(f"https://github.com/{repo}/issues/new?template=file-problem.yml"
+                                     f"&folder={quote(m['i'])}&title={quote('[File] ' + m['n'])}"),
             rename=html.escape(f"https://github.com/{repo}/issues/new?template=name-suggestion.yml"
                                f"&folder={quote(m['i'])}&current={quote(m['n'])}&title={quote('[Name] ' + m['n'])}"),
             packs=packs_block(m, packs),
