@@ -142,6 +142,8 @@
   .older { color: #8A5A00; }
   .new { display: inline-block; background: var(--signal); color: var(--ink); font-weight: 700;
     font-size: 0.75rem; letter-spacing: 0.02em; padding: 0 6px; border-radius: 3px; vertical-align: 1px; }
+  .audited { display: inline-block; background: #DFF3E4; color: #14532D; font-weight: 700;
+    font-size: 0.75rem; letter-spacing: 0.02em; padding: 0 6px; border-radius: 3px; vertical-align: 1px; }
   .more {
     display: block; margin: 32px auto 0; padding: 12px 22px;
     font: 700 1rem var(--font); color: var(--white); background: var(--ink);
@@ -241,12 +243,20 @@
         <option value="rigify">Blender Rigify</option>
       </select>
     </label>
+    <label>Hands
+      <select id="hand">
+        <option value="">Any</option>
+        <option value="1H">1-handed (1H)</option>
+        <option value="2H">2-handed (2H)</option>
+      </select>
+    </label>
     <label>Order
       <select id="sort">
         <option value="">A to Z</option>
         <option value="new">Newest first</option>
       </select>
     </label>
+    <label><input id="audited" type="checkbox"> Audited only</label>
     <label><input id="old" type="checkbox"> Include older versions</label>
     <span class="count" id="count" aria-live="polite"></span>
   </div>
@@ -294,15 +304,15 @@
   // Still images only for people who asked for less motion or less data; previews play on hover.
   const animate = !reduceMotion && !(navigator.connection && navigator.connection.saveData);
   const $ = (id) => document.getElementById(id);
-  const state = { q: "", letter: "", tool: "", old: false, sort: "", shown: PAGE };
+  const state = { q: "", letter: "", tool: "", hand: "", audited: false, old: false, sort: "", shown: PAGE };
   const NEW_DAYS = 30;  // uploads this recent get a "New" label
   const added = (m) => m.a || m.d;
   let newSince = "";
   let DATA = null, byId = new Map(), list = [];
 
   const enc = (p) => p.split("/").map(encodeURIComponent).join("/");
-  const raw = (path) => `https://raw.githubusercontent.com/${DATA.repo}/${DATA.branch}/${enc(path)}`;
-  const tree = (path) => `https://github.com/${DATA.repo}/tree/${DATA.branch}/${enc(path)}`;
+  const raw = (path) => `${DATA.asset_base || `https://raw.githubusercontent.com/${DATA.repo}/${DATA.branch}/`}${enc(path)}`;
+  const tree = (path) => `${DATA.tree_base || `https://github.com/${DATA.repo}/tree/${DATA.branch}/`}${enc(path)}`;
   const full = (m, rel) => `${m.f}/${rel.replaceAll("~", m.i)}`;
   const nameUrl = (m) => `https://github.com/${DATA.repo}/issues/new?template=name-suggestion.yml` +
     `&folder=${encodeURIComponent(m.i)}&current=${encodeURIComponent(m.n)}&title=${encodeURIComponent("[Name] " + m.n)}`;
@@ -363,6 +373,8 @@
       (state.old || !m.old) &&
       (!state.letter || sectionLetter(m) === state.letter) &&
       (!state.tool || m.t.includes(state.tool)) &&
+      (!state.hand || m.hd === state.hand) &&
+      (!state.audited || Boolean(m.au)) &&
       (!q || m._k.includes(q)));
     if (q) {
       const rank = (m) => m._k === q ? 0 : m._k.startsWith(q) ? 1 : m._k.split(" ").some((w) => w.startsWith(q)) ? 2 : 3;
@@ -383,10 +395,12 @@
     for (const m of list.slice(0, state.shown)) {
       const frame = el("span", { class: "frame" }, media(m, { tile: true }));
       const isNew = !m.old && newSince && added(m) >= newSince;
-      const meta = el("span", { class: "meta" }, isNew ? el("span", { class: "new", text: "New" }) : null,
-        document.createTextNode((isNew ? " " : "") + prettyDate(m.d)));
+      const meta = el("span", { class: "meta" },
+        isNew ? el("span", { class: "new", text: "New" }) : null,
+        m.au ? el("span", { class: "audited", text: "Audited" }) : null,
+        document.createTextNode(((isNew || m.au) ? " " : "") + prettyDate(m.d)));
       if (m.old) meta.append(" ", el("span", { class: "older", text: "older version" }));
-      const b = el("button", { class: "tile", type: "button", "aria-label": `${m.n}${isNew ? ", new" : ""}${m.old ? ", older version" : ""}` },
+      const b = el("button", { class: "tile", type: "button", "aria-label": `${m.n}${isNew ? ", new" : ""}${m.au ? ", audited" : ""}${m.old ? ", older version" : ""}` },
         frame, el("span", { class: "name", text: m.n }), meta);
       b.addEventListener("click", () => openSign(m.i));
       const gif = b.querySelector("img[data-src]");
@@ -470,9 +484,11 @@
     const issue = `https://github.com/${DATA.repo}/issues/new?template=sign-correction.yml&folder=${encodeURIComponent(m.i)}&title=${encodeURIComponent("[Sign] " + m.n)}`;
     const fileIssue = `https://github.com/${DATA.repo}/issues/new?template=file-problem.yml&folder=${encodeURIComponent(m.i)}&title=${encodeURIComponent("[File] " + m.n)}`;
     const rename = nameUrl(m);
-    const copyBtn = el("button", { type: "button", text: "Copy git command" });
+    const copyBtn = el("button", { type: "button", text: DATA.hf_repo ? "Copy HF command" : "Copy git command" });
     copyBtn.addEventListener("click", async () => {
-      const cmd = `git clone --filter=blob:none --sparse https://github.com/${DATA.repo}.git\ncd ${DATA.repo.split("/")[1]}\ngit sparse-checkout set "${m.f}"`;
+      const cmd = DATA.hf_repo
+        ? `huggingface-cli download ${DATA.hf_repo} --repo-type dataset --include "${m.f}/*"`
+        : `git clone --filter=blob:none --sparse https://github.com/${DATA.repo}.git\ncd ${DATA.repo.split("/")[1]}\ngit sparse-checkout set "${m.f}"`;
       try { await navigator.clipboard.writeText(cmd); copyBtn.after(el("span", { class: "copied", text: "Copied" })); setTimeout(() => copyBtn.nextSibling?.remove(), 2000); }
       catch { prompt("Copy this command:", cmd); }
     });
@@ -482,15 +498,19 @@
       try { await navigator.clipboard.writeText(url); linkBtn.after(el("span", { class: "copied", text: "Copied" })); setTimeout(() => linkBtn.nextSibling?.remove(), 2000); }
       catch { prompt("Copy this link:", url); }
     });
-    $("dactions").replaceChildren(
-      el("a", { class: "primary", href: `https://downgit.github.io/#/home?url=${encodeURIComponent(tree(m.f))}`, target: "_blank", rel: "noopener", text: "Download all files (zip)" }),
-      el("a", { href: tree(m.f), target: "_blank", rel: "noopener", text: "Open on GitHub" }),
+    const actions = [];
+    if (!DATA.hf_repo) {
+      actions.push(el("a", { class: "primary", href: `https://downgit.github.io/#/home?url=${encodeURIComponent(tree(m.f))}`, target: "_blank", rel: "noopener", text: "Download all files (zip)" }));
+    }
+    actions.push(
+      el("a", { class: DATA.hf_repo ? "primary" : undefined, href: tree(m.f), target: "_blank", rel: "noopener", text: DATA.hf_repo ? "Open on Hugging Face" : "Open on GitHub" }),
       linkBtn,
       copyBtn,
       el("a", { href: audit, target: "_blank", rel: "noopener", text: "Verify / audit sign" }),
       el("a", { href: issue, target: "_blank", rel: "noopener", text: "Report sign error" }),
       el("a", { href: fileIssue, target: "_blank", rel: "noopener", text: "Report file problem" }),
       el("a", { href: rename, target: "_blank", rel: "noopener", text: "Suggest a better name" }));
+    $("dactions").replaceChildren(...actions);
 
     const files = $("dfiles");
     files.replaceChildren();
@@ -521,7 +541,9 @@
       files.append(el("h3", { text: "In the download packs" }),
         el("p", { class: "small", text: `Every current sign for one program in a single zip, from release ${DATA.packs.tag}.` }), ul);
     }
-    $("dsmall").textContent = "Files download straight from GitHub. File names start with the motion's name and date.";
+    $("dsmall").textContent = DATA.hf_repo
+      ? "Files download straight from Hugging Face. File names start with the motion's name and date."
+      : "Files download straight from GitHub. File names start with the motion's name and date.";
 
     if (push) history.replaceState(null, "", `#sign=${encodeURIComponent(m.i)}`);
     if (!d.open) d.showModal();
@@ -547,15 +569,16 @@
     t = setTimeout(() => { state.q = e.target.value; state.shown = PAGE; if (state.q) state.letter = ""; $("clear").hidden = !state.q; render(); }, 120);
   });
   $("clear").addEventListener("click", () => { $("q").value = ""; state.q = ""; $("clear").hidden = true; render(); $("q").focus(); });
-  $("tool").addEventListener("change", (e) => { state.tool = e.target.value; state.shown = PAGE; render(); });
-  $("old").addEventListener("change", (e) => { state.old = e.target.checked; state.shown = PAGE; render(); });
-  $("sort").addEventListener("change", (e) => {
-    state.sort = e.target.value; state.shown = PAGE;
+  function setParam(key, val) {
     const u = new URL(location.href);
-    if (state.sort) u.searchParams.set("sort", state.sort); else u.searchParams.delete("sort");
+    if (val) u.searchParams.set(key, val); else u.searchParams.delete(key);
     history.replaceState(null, "", u);
-    render();
-  });
+  }
+  $("tool").addEventListener("change", (e) => { state.tool = e.target.value; state.shown = PAGE; render(); });
+  $("hand").addEventListener("change", (e) => { state.hand = e.target.value; state.shown = PAGE; setParam("hand", state.hand); render(); });
+  $("audited").addEventListener("change", (e) => { state.audited = e.target.checked; state.shown = PAGE; setParam("audited", state.audited ? "1" : ""); render(); });
+  $("old").addEventListener("change", (e) => { state.old = e.target.checked; state.shown = PAGE; render(); });
+  $("sort").addEventListener("change", (e) => { state.sort = e.target.value; state.shown = PAGE; setParam("sort", state.sort); render(); });
   $("more").addEventListener("click", () => { state.shown += PAGE; render(); });
   $("dclose").addEventListener("click", closeSign);
   $("detail").addEventListener("close", () => { if ($("dstage").childNodes.length) closeSign(); });
@@ -573,7 +596,10 @@
     $("whatsnew").href = `https://github.com/${DATA.repo}/blob/${DATA.branch}/catalog/WHATS_NEW.md`;
     const since = new Date(Date.now() - NEW_DAYS * 864e5);
     newSince = `${since.getFullYear()}-${String(since.getMonth() + 1).padStart(2, "0")}-${String(since.getDate()).padStart(2, "0")}`;
-    if (new URLSearchParams(location.search).get("sort") === "new") { state.sort = "new"; $("sort").value = "new"; }
+    const qs = new URLSearchParams(location.search);
+    if (qs.get("sort") === "new") { state.sort = "new"; $("sort").value = "new"; }
+    if (qs.get("hand") === "1H" || qs.get("hand") === "2H") { state.hand = qs.get("hand"); $("hand").value = state.hand; }
+    if (qs.get("audited") === "1") { state.audited = true; $("audited").checked = true; }
     const signs = new Set(DATA.motions.filter((m) => !m.old).map((m) => m.g.toLowerCase())).size;
     $("q").placeholder = `Find a sign among ${signs.toLocaleString()}`;
     buildLetters();

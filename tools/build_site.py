@@ -249,8 +249,7 @@ SIGN_PAGE = """<!DOCTYPE html>
   {notice}
   <div class="actions">
     <a class="primary" href="../../#sign={hash}">Open in the gallery</a>
-    <a href="{zip}">Download all files (zip)</a>
-    <a href="{folder}">Open on GitHub</a>
+    {zip_link}<a href="{folder}">{folder_label}</a>
     <a href="{audit}">Verify / audit sign</a>
     <a href="{correction}">Report sign error</a>
     <a href="{file_problem}">Report file problem</a>
@@ -276,9 +275,12 @@ def packs_block(m: dict, packs: dict | None) -> str:
 
 
 def write_sign_pages(out: Path, motions: list[dict], repo: str, branch: str, base_url: str,
-                     packs: dict | None = None) -> list[str]:
+                     packs: dict | None = None, hf_repo: str = "") -> list[str]:
     by_folder = {m["f"]: m for m in motions}
-    raw_base = f"https://raw.githubusercontent.com/{repo}/{branch}/"
+    raw_base = (f"https://huggingface.co/datasets/{hf_repo}/resolve/main/"
+                if hf_repo else f"https://raw.githubusercontent.com/{repo}/{branch}/")
+    tree_base = (f"https://huggingface.co/datasets/{hf_repo}/tree/main/"
+                 if hf_repo else f"https://github.com/{repo}/tree/{branch}/")
     urls = []
     for m in motions:
         url = f"{base_url}sign/{m['u']}/"
@@ -309,7 +311,10 @@ def write_sign_pages(out: Path, motions: list[dict], repo: str, branch: str, bas
             notice = ('<p class="notice">This is an older version. '
                       + (f'<a href="../{newer["u"]}/">Use the {newer["d"]} version instead.</a>' if newer else "A newer recording replaces it.")
                       + "</p>")
-        folder_url = f"https://github.com/{repo}/tree/{branch}/{quote(m['f'])}"
+        folder_url = f"{tree_base}{quote(m['f'])}"
+        folder_label = "Open on Hugging Face" if hf_repo else "Open on GitHub"
+        zip_link = (f'<a href="{html.escape(f"https://downgit.github.io/#/home?url={quote(folder_url, safe=str())}")}">Download all files (zip)</a>\n    '
+                    if not hf_repo else "")
         page = SIGN_PAGE.format(
             title=html.escape(f"{m['n']} in ASL | Sign Language Mocap Archive"),
             og_title=html.escape(f"{m['n']} in ASL"),
@@ -323,8 +328,9 @@ def write_sign_pages(out: Path, motions: list[dict], repo: str, branch: str, bas
             media=media,
             notice=notice,
             hash=quote(m["i"]),
-            zip=html.escape(f"https://downgit.github.io/#/home?url={quote(folder_url, safe='')}"),
+            zip_link=zip_link,
             folder=html.escape(folder_url),
+            folder_label=folder_label,
             audit=html.escape(f"https://github.com/{repo}/issues/new?template=sign-audit.yml"
                               f"&folder={quote(m['i'])}&title={quote('[Audit] ' + m['n'])}"),
             correction=html.escape(f"https://github.com/{repo}/issues/new?template=sign-correction.yml"
@@ -349,6 +355,9 @@ def main(argv=None) -> int:
     ap.add_argument("--base-url", default="", help="public address of the site (default: GitHub Pages address)")
     ap.add_argument("--thumbs", default=".thumbs", help="folder of thumbnails made by build_thumbs.py")
     ap.add_argument("--release", default="", help="list download packs from this release: latest, or a tag")
+    ap.add_argument("--hf-repo", default="",
+                    help="optional Hugging Face dataset (e.g. StudioGaltMocap/sign-language-mocap-archive) "
+                         "to serve motion videos and files from instead of GitHub")
     args = ap.parse_args(argv)
     base_url = (args.base_url or default_base_url(args.repo)).rstrip("/") + "/"
 
@@ -376,6 +385,10 @@ def main(argv=None) -> int:
                 m["pk"] = pack_order(packs, packs["by_id"][m["i"]])
 
     data = {"repo": args.repo, "branch": args.branch, "base": base_url, "motions": motions}
+    if args.hf_repo:
+        data["hf_repo"] = args.hf_repo
+        data["asset_base"] = f"https://huggingface.co/datasets/{args.hf_repo}/resolve/main/"
+        data["tree_base"] = f"https://huggingface.co/datasets/{args.hf_repo}/tree/main/"
     if packs:
         used = {z for m in motions for z in m.get("pk", [])}
         data["packs"] = {"tag": packs["tag"], "url": packs["url"],
@@ -389,7 +402,7 @@ def main(argv=None) -> int:
     (out / ".nojekyll").write_text("", encoding="utf-8")
     (out / "feed.xml").write_text(whats_new.atom(rows, base_url), encoding="utf-8")
 
-    urls = write_sign_pages(out, motions, args.repo, args.branch, base_url, packs)
+    urls = write_sign_pages(out, motions, args.repo, args.branch, base_url, packs, hf_repo=args.hf_repo)
     sitemap = ['<?xml version="1.0" encoding="UTF-8"?>',
                '<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9">',
                f"  <url><loc>{html.escape(base_url)}</loc></url>"]
