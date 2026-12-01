@@ -36,9 +36,6 @@ import tempfile
 import traceback
 from pathlib import Path
 
-sys.path.insert(0, str(Path(__file__).resolve().parent))
-import fbx_to_glb  # noqa: E402
-
 COMPONENT_FMT = {
     5120: ("b", 1),   # BYTE
     5121: ("B", 1),   # UNSIGNED_BYTE
@@ -109,8 +106,8 @@ def _resample_vec(src_t: list[float], src_v: list, dst_t: list[float], is_quat: 
     return out
 
 
-def _extract_glb_to_json(glb_path: Path, clip: str) -> dict:
-    raw = glb_path.read_bytes()
+def extract_glb_bytes(raw: bytes, clip: str) -> dict:
+    """Parse an in-memory .glb byte buffer (pure Python stdlib, no Blender needed) into a pose dict."""
     magic, _ver, _total = struct.unpack_from("<4sII", raw, 0)
     if magic != b"glTF":
         raise RuntimeError("invalid GLB header")
@@ -221,7 +218,14 @@ def _extract_glb_to_json(glb_path: Path, clip: str) -> dict:
     return payload
 
 
+def _extract_glb_to_json(glb_path: Path, clip: str) -> dict:
+    return extract_glb_bytes(glb_path.read_bytes(), clip)
+
+
 def convert(src: str, dst: str, clip: str) -> None:
+    sys.path.insert(0, str(Path(__file__).resolve().parent))
+    import fbx_to_glb
+
     with tempfile.TemporaryDirectory() as tmp:
         glb_path = Path(tmp) / "clip.glb"
         fbx_to_glb.convert(src, str(glb_path), clip)

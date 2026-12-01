@@ -24,6 +24,7 @@ from __future__ import annotations
 import argparse
 import csv
 import io
+import json
 import os
 import re
 import shutil
@@ -296,6 +297,75 @@ def build_pack(key, items, tag, outdir: Path, fetcher: Fetcher, max_bytes: int, 
     return final
 
 
+def build_json_from_gltf_zips(gltf_zips: list[Path], tag: str, outdir: Path, max_bytes: int,
+                              repo: str, gallery: str) -> list[Path]:
+    """Build the JSON poses pack straight from already-built glTF zip(s) in pure Python (no second Blender pass)."""
+    import fbx_to_json
+
+    key = "json"
+    spec = PACKS[key]
+    prefix = f"SLMA {tag} {spec['title']}"
+    done = []
+    state = {"z": None, "path": None, "rows": []}
+    skipped = []
+
+    def open_part():
+        state["path"] = outdir / f"_building_{key}_{len(done) + 1}.zip"
+        state["z"] = zipfile.ZipFile(state["path"], "w", zipfile.ZIP_DEFLATED, compresslevel=6)
+        state["rows"] = []
+
+    def close_part():
+        z, rows = state["z"], state["rows"]
+        first, last, label = span(rows)
+        idx = io.StringIO()
+        w = csv.writer(idx, lineterminator="\n")
+        w.writerow(["id", "name", "group", "date", "section", "file", "github_folder"])
+        w.writerows(rows)
+        z.writestr(f"{prefix}/index.csv", idx.getvalue())
+        z.writestr(f"{prefix}/README.txt",
+                   readme_text(key, tag, len({r[0] for r in rows}), first, last, len(done) + 1, repo, gallery))
+        z.close()
+        done.append((state["path"], label, len({r[0] for r in rows}), len(rows)))
+        state["z"] = None
+
+    for gpath in gltf_zips:
+        with zipfile.ZipFile(gpath) as gz:
+            idx_name = next(n for n in gz.namelist() if n.endswith("/index.csv"))
+            gprefix = idx_name[:-len("/index.csv")]
+            rows = list(csv.reader(io.StringIO(gz.read(idx_name).decode("utf-8"))))[1:]
+            for r in rows:
+                sign_id, name, group, date, section, rel_glb, gh_folder = r
+                member = f"{gprefix}/{rel_glb}"
+                try:
+                    payload = fbx_to_json.extract_glb_bytes(gz.read(member), sign_id)
+                except Exception as e:
+                    print(f"  could not extract JSON from {rel_glb}: {e}")
+                    skipped.append(rel_glb)
+                    continue
+                if state["z"] is None:
+                    open_part()
+                rel_json = rel_glb[:-4] + ".json" if rel_glb.lower().endswith(".glb") else rel_glb + ".json"
+                state["z"].writestr(f"{prefix}/{rel_json}", json.dumps(payload, separators=(",", ":")))
+                state["rows"].append([sign_id, name, group, date, section, rel_json, gh_folder])
+                if state["path"].stat().st_size >= max_bytes:
+                    close_part()
+
+    if state["z"] is not None:
+        close_part()
+    if skipped:
+        print(f"  Left out {len(skipped)} file(s) that could not be converted from glTF.")
+
+    final = []
+    for i, (path, label, signs, nfiles) in enumerate(done, 1):
+        name = f"SLMA-{tag}-{key}.zip" if len(done) == 1 else f"SLMA-{tag}-{key}-part{i}-{label}.zip"
+        name = safe_name(name)
+        target = outdir / name
+        path.replace(target)
+        final.append(target)
+        print(f"  {name}: {signs} signs, {nfiles} files, {target.stat().st_size / 1e9:.2f} GB")
+    return final
+
+
 def upload(tag: str, repo: str, path: Path):
     run(["gh", "release", "upload", tag, str(path), "--clobber", "--repo", repo])
 
@@ -312,7 +382,7 @@ def main(argv=None) -> int:
     ap.add_argument("--plan", action="store_true", help="only list what each pack would hold")
     ap.add_argument("--upload", action="store_true", help="attach each zip to the release, then delete it locally")
     ap.add_argument("--blender", default="",
-                    help="for the glTF pack: a Blender executable, or a Python with the bpy module "
+                    help="for the glTF/JSON packs: a Blender executable, or a Python with the bpy module "
                          "(default: the Python running this script)")
     ap.add_argument("--rig", default="", help="also attach this rig file from the repo, e.g. \"Rigs/Galtis 8 20260401.blend\"")
     args = ap.parse_args(argv)
@@ -329,17 +399,40 @@ def main(argv=None) -> int:
     gallery = f"https://{args.repo.split('/')[0].lower()}.github.io/{args.repo.split('/')[1]}/"
     fetcher = Fetcher(f"https://github.com/{args.repo}.git", args.ref, out)
     index_rows = []
-    for key, items in packs.items():
-        print(f"Building {PACKS[key]['title']} ...")
-        for path in build_pack(key, items, args.tag, out, fetcher, int(args.max_gb * 1e9), args.batch,
-                               args.repo, gallery, [args.blender] if args.blender else None):
-            with zipfile.ZipFile(path) as z:
-                rows = list(csv.reader(io.StringIO(z.read(next(n for n in z.namelist()
-                                                                if n.endswith("/index.csv"))).decode())))[1:]
-            index_rows += [[key, path.name, r[0], r[5]] for r in rows]
-            if args.upload:
-                upload(args.tag, args.repo, path)
-                path.unlink()
+    # When both gltf and json are requested, keep the glTF zip(s) briefly so json can extract
+    # directly from them in pure Python instead of running a second Blender FBX pass.
+    keep_gltf_for_json = "gltf" in packs and "json" in packs
+    gltf_zips: list[Path] = []
+    try:
+        for key, items in packs.items():
+            if key == "json" and gltf_zips:
+                print(f"Building {PACKS[key]['title']} (extracting from glTF pack) ...")
+                built = build_json_from_gltf_zips(gltf_zips, args.tag, out, int(args.max_gb * 1e9), args.repo, gallery)
+            else:
+                print(f"Building {PACKS[key]['title']} ...")
+                built = build_pack(key, items, args.tag, out, fetcher, int(args.max_gb * 1e9), args.batch,
+                                   args.repo, gallery, [args.blender] if args.blender else None)
+            for path in built:
+                with zipfile.ZipFile(path) as z:
+                    rows = list(csv.reader(io.StringIO(z.read(next(n for n in z.namelist()
+                                                                    if n.endswith("/index.csv"))).decode())))[1:]
+                index_rows += [[key, path.name, r[0], r[5]] for r in rows]
+                if args.upload:
+                    upload(args.tag, args.repo, path)
+                    if key == "gltf" and keep_gltf_for_json:
+                        gltf_zips.append(path)
+                    else:
+                        path.unlink()
+                elif key == "gltf" and keep_gltf_for_json:
+                    gltf_zips.append(path)
+            if key == "json" and gltf_zips and args.upload:
+                for gp in gltf_zips:
+                    gp.unlink(missing_ok=True)
+                gltf_zips.clear()
+    finally:
+        if args.upload:
+            for gp in gltf_zips:
+                gp.unlink(missing_ok=True)
 
     suffix = "" if not args.only else "-" + "-".join(args.only)
     idx = out / f"SLMA-{args.tag}-pack-index{suffix}.csv"
