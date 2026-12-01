@@ -1,0 +1,73 @@
+End Frame Adjustment Report
+Generated from: SG ASL Facepalm 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Facepalm 2026-11-26 Retargeted.blend
+Frame Range: 1 - 133
+Auto Cleanup (Autopilot): no glove dropouts; IK hand flips fixed: 33 key sign(s)
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-133, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-133, 2 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 33 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (133): fine (0.0 deg)
+
+Hold Off Hand (L): frames 1-133, 12 hand keys, 24 finger bones rested
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; IK hand flips fixed: 33 key sign(s); off-hand held (L); trim markers 10..126
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-133, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-133, 2 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 33 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (133): fine (0.0 deg)
+Hold Off Hand (L): auto-applied on layer 3 (ratio 0.161, quiet disp 7.6 cm vs 44.9 cm)
+Suggested Trim markers: Suggested Start at 10 (trim -9), Suggested End at 126 (trim -7)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 133
+Original Length: 133 frames
+
+Shift Point: 22 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.1 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 111
+New Length: 111 frames
+
+Total Keyframes Shifted: 219724
+Keyframes Dropped Before Frame 0: 49058
+Actions Processed: 4
+Original Range: 1 - 111 (111 frames)
+New Range:      1 - 93 (93 frames)
+New End Point:  93
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 73 to 93
+Frame Change:   -18 frames
+Keyframes Deleted After End: 35237
+
+Fix Hand Flicks: Left: 24 bones over frames 0-93, 0 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1); Right: 24 bones over frames 0-93, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+
+Original Range: 1 - 93 (93 frames)
+New Range:      1 - 88 (88 frames)
+New End Point:  88
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 68 to 88
+Frame Change:   -5 frames
+Keyframes Deleted After End: 6262
+
+Smooth Selected on Subtractive (Smoothed (r=2, 2x)): frames 20-60, 3 bone(s) (indexfk_01_R, indexfk_02_R, indexfk_03_R) -> Working layer 3
+
+Smooth Selected on Subtractive (Smoothed (r=2, 2x)): frames 21-43, 24 bone(s) (thumbfk_01_R, thumbfk_02_R, thumbfk_03_R, thumbfk_04_R, pinkyinte_metacarpal_R, pinkyfk_01_R, pinkyfk_02_R, pinkyfk_03_R...) -> Working layer 3
+

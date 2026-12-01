@@ -1,0 +1,61 @@
+End Frame Adjustment Report
+Generated from: SG ASL Facebook 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Facebook 2026-11-26 Retargeted.blend
+Frame Range: 1 - 123
+Auto Cleanup (Autopilot): no glove dropouts
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-123, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-123, 9 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (123): fine (0.0 deg)
+
+Hold Off Hand (L): frames 1-123, 11 hand keys, 24 finger bones rested
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; off-hand held (L); trim markers 3..118
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-123, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-123, 9 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (123): fine (0.0 deg)
+Hold Off Hand (L): auto-applied on layer 3 (ratio 0.188, quiet disp 9.6 cm vs 35.5 cm)
+Suggested Trim markers: Suggested Start at 3 (trim -2), Suggested End at 118 (trim -5)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 123
+Original Length: 123 frames
+
+Shift Point: 10 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 113
+New Length: 113 frames
+
+Total Keyframes Shifted: 203600
+Keyframes Dropped Before Frame 0: 35586
+Actions Processed: 4
+Original Range: 1 - 113 (113 frames)
+New Range:      1 - 104 (104 frames)
+New End Point:  104
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 84 to 104
+Frame Change:   -9 frames
+Keyframes Deleted After End: 25087
+
+Review: reviewed
+
