@@ -11,6 +11,8 @@ Step-by-step guides with screenshots.
 - [Using the motions on Unreal's mannequin](Workflows/Unreal%20Mannequin%20Workflow.md)
 - [Using the motions on a Mixamo character in Unreal](Workflows/Unreal%20Mixamo%20Workflow.md)
 - [Bringing Rokoko suit recordings into Blender](Workflows/Rokoko%20Workflow.md)
+- [Full-archive Hugging Face migration runbook](Workflows/HuggingFace_Migration.md)
+- [Video to Sign Animation Pipeline](https://github.com/StudioGalt/VideotoSignAnimationPipeline) — companion Studio Galt repo for turning labelled sign-language videos into MetaHuman and Blender animations
 - Video: [SGM workflow quick run](https://github.com/StudioGalt/Sign-Language-Mocap-Archive/releases/download/2026-11-19/SGM.workflow.quickrun.compressed.mp4) (21 MB, attached to the 2026-11-19 release)
 
 ## Scripts

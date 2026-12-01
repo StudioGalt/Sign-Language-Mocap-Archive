@@ -7,6 +7,8 @@ Hello, this is Studio Galt. Since 2020 we have been recording motion capture, pr
 
 **[Browse the signs](https://studiogalt.github.io/Sign-Language-Mocap-Archive/)** Search the archive, watch each sign, and download its files without cloning anything.
 
+**Related project:** **[Video to Sign Animation Pipeline](https://github.com/StudioGalt/VideotoSignAnimationPipeline)** — Studio Galt's Unreal Engine + Blender toolkit for turning labelled sign-language videos into MetaHuman and Blender character animations.
+
 **At a glance:** about 2,700 motions covering 2,100+ signs, plus the ASL fingerspelling alphabet and numbers. Each motion comes as FBX for Blender, Unreal and Mixamo-style rigs (and loads in Unity and Maya), with a rendered video and a ReadMe. See [catalog/SUMMARY.md](catalog/SUMMARY.md) for current counts and coverage, and [What's new](catalog/WHATS_NEW.md) for the latest uploads (or sort the gallery by [newest first](https://studiogalt.github.io/Sign-Language-Mocap-Archive/?sort=new)).
 
 **Please don't clone the whole repository.** It's about 45 GB. Instead:
@@ -20,7 +22,7 @@ Hello, this is Studio Galt. Since 2020 we have been recording motion capture, pr
 3. [Downloading](#downloading): [packs](#packs), or [only the folders you need](#folders)
 4. [What's in a motion folder](#motion_folder)
 5. [Reporting an error, auditing, or requesting a sign](#errors)
-6. [Built with this archive](#showcase)
+6. [Related projects & built with this archive](#showcase)
 7. [FAQ](Documentation/FAQ.md)
 
 <a name="quick_start"></a>
@@ -173,9 +175,13 @@ Fluent or Deaf ASL signer? You can help verify signs using the **Verify / audit 
 Missing a sign? Use the **Request a sign** template, or add a 👍 to an [existing request](../../issues?q=is%3Aissue%20is%3Aopen%20label%3A%22sign%20request%22%20sort%3Areactions-%2B1-desc). The most-wanted signs are recorded first.
 
 <a name="showcase"></a>
-## Built with this archive
+## Related projects & built with this archive
 
-Projects, tools, and research powered by these motions:
+**Studio Galt companion project:**
+
+- **[Video to Sign Animation Pipeline](https://github.com/StudioGalt/VideotoSignAnimationPipeline)** — Unreal Engine (MetaHuman Animator / Performance Capture Toolkit) + Blender pipeline for turning labelled sign-language videos into cleaned 3D character animation
+
+**Community projects powered by this archive:**
 
 - **Live Speech-to-ASL 3D Translator** — real-time browser speech-to-ASL avatar player using ~2,500 signs from the archive ([Discussion #33](../../discussions/33))
 

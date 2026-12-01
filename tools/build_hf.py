@@ -187,7 +187,7 @@ To get a single sign, copy its `folder` from the catalog and download that folde
 
 ## Recording
 
-Signs are performed and recorded by Studio Galt, cleaned in Blender on the Galtis avatar rig, and exported for each target skeleton. Each motion's ReadMe names the raw take it came from; the raw takes are in the repository's *Raw Mocap* folder. The rig and the Blender pipeline scripts are in the GitHub repository. Report a wrong sign or a broken file through the repository's issue templates.
+Signs are performed and recorded by Studio Galt, cleaned in Blender on the Galtis avatar rig, and exported for each target skeleton. Each motion's ReadMe names the raw take it came from; the raw takes are in the repository's *Raw Mocap* folder. The rig and the Blender pipeline scripts are in the GitHub repository. For turning sign-language videos into MetaHuman and Blender animations, see Studio Galt's companion [Video to Sign Animation Pipeline](https://github.com/StudioGalt/VideotoSignAnimationPipeline). Report a wrong sign or a broken file through the repository's issue templates.
 
 ## Citation
 
