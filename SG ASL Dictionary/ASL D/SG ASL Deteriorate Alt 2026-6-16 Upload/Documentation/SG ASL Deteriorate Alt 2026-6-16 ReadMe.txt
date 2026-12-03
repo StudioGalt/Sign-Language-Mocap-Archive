@@ -1,15 +1,12 @@
-Stamp
-Submitted by:
-Audited by:
+SG ASL Deteriorate Alt 2026-6-16
+Submitted by: Studio Galt Mocap
+Audited by: Unaudited as of 2026-12-3
 Parent Motion:
 Blender Version: 5.1.1
 
-Model:, 
-Date:, 
-Original Motion:
-Galtis 8 20260616
-2026-6-16
-SG ASL Deteriorate Alt_3190-4221
+Model: Galtis 8 20260616
+Date: 2026-6-16
+Original Motion: SG ASL Deteriorate Alt_3190-4221
 
 ---
 Notes:

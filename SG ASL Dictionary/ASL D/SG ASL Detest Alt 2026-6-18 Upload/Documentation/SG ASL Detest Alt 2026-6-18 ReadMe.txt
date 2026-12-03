@@ -1,15 +1,12 @@
-Stamp
-Submitted by:
-Audited by:
+SG ASL Detest Alt 2026-6-18
+Submitted by: Studio Galt Mocap
+Audited by: Unaudited as of 2026-12-3
 Parent Motion:
 Blender Version: 5.1.1
 
-Model:, 
-Date:, 
-Original Motion:
-Galtis 8 20260616
-2026-6-18
-SG ASL Detest Alt_2589-2958
+Model: Galtis 8 20260616
+Date: 2026-6-18
+Original Motion: SG ASL Detest Alt_2589-2958
 
 ---
 Notes:
