@@ -1,0 +1,47 @@
+End Frame Adjustment Report
+Generated from: SG ASL Fabricate 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Fabricate 2026-11-26 Retargeted.blend
+Frame Range: 1 - 170
+Auto Cleanup (Autopilot): no glove dropouts
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-170, 21 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-170, 28 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 8 other snap(s), one-frame jumps that aren't dropouts: 61, 64, 65, 66, 67, 119, 120, 123
+  After: Frames to check: 61, 64-67, 119-120, 123
+  After: No dropouts
+  After: 5 other snap(s), one-frame jumps that aren't dropouts: 62, 63, 64, 65, 124
+  After: Frames to check: 62-65, 124
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (170): fine (0.0 deg)
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; trim markers 3..162
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-170, 21 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-170, 28 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 8 other snap(s), one-frame jumps that aren't dropouts: 61, 64, 65, 66, 67, 119, 120, 123
+  After: Frames to check: 61, 64-67, 119-120, 123
+  After: No dropouts
+  After: 5 other snap(s), one-frame jumps that aren't dropouts: 62, 63, 64, 65, 124
+  After: Frames to check: 62-65, 124
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (170): fine (0.0 deg)
+Hold Off Hand: skipped (quiet L ratio 0.842, disp 36.0 cm vs 44.1 cm)
+Suggested Trim markers: Suggested Start at 3 (trim -2), Suggested End at 162 (trim -8)
+
+Original Range: 1 - 170 (170 frames)
+New Range:      1 - 148 (148 frames)
+New End Point:  148
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 128 to 148
+Frame Change:   -22 frames
+Keyframes Deleted After End: 39159
+
+Hold Off Hand (L): frames 1-50, 4 hand keys, 24 finger bones rested
+

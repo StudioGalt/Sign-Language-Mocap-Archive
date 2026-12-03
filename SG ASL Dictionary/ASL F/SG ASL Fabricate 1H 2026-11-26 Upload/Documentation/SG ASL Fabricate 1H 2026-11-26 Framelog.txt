@@ -1,0 +1,63 @@
+End Frame Adjustment Report
+Generated from: SG ASL Fabricate 1H 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Fabricate 1H 2026-11-26 Retargeted.blend
+Frame Range: 1 - 152
+Auto Cleanup (Autopilot): no glove dropouts
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-152, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-152, 4 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (152): fine (0.1 deg)
+
+Hold Off Hand (L): frames 1-152, 14 hand keys, 24 finger bones rested
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; off-hand held (L); trim markers 6..149
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-152, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-152, 4 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (152): fine (0.1 deg)
+Hold Off Hand (L): auto-applied on layer 3 (ratio 0.119, quiet disp 8.3 cm vs 58.6 cm)
+Suggested Trim markers: Suggested Start at 6 (trim -5), Suggested End at 149 (trim -3)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 152
+Original Length: 152 frames
+
+Shift Point: 6 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 146
+New Length: 146 frames
+
+Total Keyframes Shifted: 240973
+Keyframes Dropped Before Frame 0: 31186
+Actions Processed: 4
+Original Range: 1 - 146 (146 frames)
+New Range:      1 - 143 (143 frames)
+New End Point:  143
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 123 to 143
+Frame Change:   -3 frames
+Keyframes Deleted After End: 18237
+
+Paste Hand Pose (R @ frame 54): SGM ASL 4 @ 50% (ease +/-8, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 54): SGM ASL 4 @ 100% (ease +/-8, within 0.0 deg)
+

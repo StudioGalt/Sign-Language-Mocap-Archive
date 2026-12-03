@@ -1,0 +1,81 @@
+End Frame Adjustment Report
+Generated from: SG ASL Fabric 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Fabric 2026-11-26 Retargeted.blend
+Frame Range: 1 - 119
+Auto Cleanup (Autopilot): no glove dropouts
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-119, 33 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-119, 39 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 7 other snap(s), one-frame jumps that aren't dropouts: 35, 36, 41, 51, 62, 66, 99
+  After: Frames to check: 35-36, 41, 51, 62, 66, 99
+  After: No dropouts
+  After: 7 other snap(s), one-frame jumps that aren't dropouts: 35, 41, 58, 62, 66, 86, 87
+  After: Frames to check: 35, 41, 58, 62, 66, 86-87
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (119): fine (0.1 deg)
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; trim markers 9..115
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-119, 33 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-119, 39 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 7 other snap(s), one-frame jumps that aren't dropouts: 35, 36, 41, 51, 62, 66, 99
+  After: Frames to check: 35-36, 41, 51, 62, 66, 99
+  After: No dropouts
+  After: 7 other snap(s), one-frame jumps that aren't dropouts: 35, 41, 58, 62, 66, 86, 87
+  After: Frames to check: 35, 41, 58, 62, 66, 86-87
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (119): fine (0.1 deg)
+Hold Off Hand: skipped (quiet R ratio 0.827, disp 22.9 cm vs 24.7 cm)
+Suggested Trim markers: Suggested Start at 9 (trim -8), Suggested End at 115 (trim -4)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 119
+Original Length: 119 frames
+
+Shift Point: 21 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 98
+New Length: 98 frames
+
+Total Keyframes Shifted: 201225
+Keyframes Dropped Before Frame 0: 47708
+Actions Processed: 4
+Mirror Hand (R -> L @ frame 35): @ 100% (ease +/-6, within 0.0 deg)
+
+Hold Handshape (R, ref frame 35): frames 35-43 (ease +/-4, 15 bones, worst 0.0 deg)
+
+Paste Hand Pose (R @ frame 35): SGM ASL Depth @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 35): SGM ASL Depth (mirrored) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 38): SGM ASL Depth @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 38): SG ASL Person P5 @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 43): SGM ASL Depth @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 43): SG ASL Dice P3 (mirrored) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 47): SG ASL Dice P3 @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 47): SG ASL Dice P3 (mirrored) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 52): SGM ASL C (Hard) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 52): SGM ASL C (Hard) (mirrored) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (R @ frame 55): SGM ASL C (Hard) @ 50% (ease +/-6, within 0.0 deg)
+
+Paste Hand Pose (L @ frame 55): SG ASL Person P5 @ 50% (ease +/-6, within 0.0 deg)
+

@@ -1,0 +1,45 @@
+End Frame Adjustment Report
+Generated from: SG ASL Face Mask 2026-11-26
+Blender Version: 5.3.0
+File: SG ASL Face Mask 2026-11-26 Retargeted.blend
+Frame Range: 1 - 152
+Auto Cleanup (Autopilot): no glove dropouts
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-152, 17 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-152, 16 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 2 other snap(s), one-frame jumps that aren't dropouts: 6, 10
+  After: Frames to check: 6, 10
+  After: No dropouts
+  After: 5 other snap(s), one-frame jumps that aren't dropouts: 6, 10, 11, 12, 89
+  After: Frames to check: 6, 10-12, 89
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (152): fine (0.2 deg)
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; trim markers 3..145
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg):
+  Left: 15 bones over frames 0-152, 17 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-152, 16 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 2 other snap(s), one-frame jumps that aren't dropouts: 6, 10
+  After: Frames to check: 6, 10
+  After: No dropouts
+  After: 5 other snap(s), one-frame jumps that aren't dropouts: 6, 10, 11, 12, 89
+  After: Frames to check: 6, 10-12, 89
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 0 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (152): fine (0.2 deg)
+Hold Off Hand: skipped (quiet R ratio 0.996, disp 45.9 cm vs 47.6 cm)
+Suggested Trim markers: Suggested Start at 3 (trim -2), Suggested End at 145 (trim -7)
+
+Original Range: 1 - 152 (152 frames)
+New Range:      1 - 121 (121 frames)
+New End Point:  121
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 101 to 121
+Frame Change:   -31 frames
+Keyframes Deleted After End: 53933
+
