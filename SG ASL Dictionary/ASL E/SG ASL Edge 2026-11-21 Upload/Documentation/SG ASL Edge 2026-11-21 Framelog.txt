@@ -1,0 +1,47 @@
+End Frame Adjustment Report
+Generated from: SG ASL Edge 2026-11-21
+Blender Version: 5.3.0
+File: SG ASL Edge 2026-11-21 Retargeted.blend
+Frame Range: 1 - 177
+Auto Cleanup (Autopilot): no glove dropouts; IK hand flips fixed: 155 key sign(s)
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-177, 2 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-177, 20 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 2 other snap(s), one-frame jumps that aren't dropouts: 135, 144
+  After: Frames to check: 135, 144
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 71 key(s) given the same sign as the one before
+Right IK hand: 84 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (177): fine (0.0 deg)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 177
+Original Length: 177 frames
+
+Shift Point: 20 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 157
+New Length: 157 frames
+
+Total Keyframes Shifted: 265223
+Keyframes Dropped Before Frame 0: 46586
+Actions Processed: 4
+Original Range: 1 - 157 (157 frames)
+New Range:      1 - 144 (144 frames)
+New End Point:  144
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 124 to 144
+Frame Change:   -13 frames
+Keyframes Deleted After End: 29138
+
+Apply Finger Fix k-NN (R/L, current, delta, k=7, ALL, KEYPOSES, 100%): 30 bones over 3 frame(s), avg delta 11.1 deg [R: SG ASL Face 2026-11-26, SG ASL Face Mask 2026-11-26; L: SG ASL Face to Face 2026-11-26, SG ASL Face to Face Var 2026-11-26] -> Working layer 3
+
+Apply Finger Fix k-NN (R/L, current, delta, k=7, ALL, KEYPOSES, 100%): 30 bones over 3 frame(s), avg delta 11.1 deg [R: SG ASL Face 2026-11-26, SG ASL Face Mask 2026-11-26; L: SG ASL Face to Face 2026-11-26, SG ASL Face to Face Var 2026-11-26] -> Working layer 3
+
