@@ -1,0 +1,43 @@
+End Frame Adjustment Report
+Generated from: SG ASL Educator Alt 2026-11-21
+Blender Version: 5.3.0
+File: SG ASL Educator Alt 2026-11-21 Retargeted.blend
+Frame Range: 1 - 166
+Auto Cleanup (Autopilot): no glove dropouts; IK hand flips fixed: 45 key sign(s)
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg):
+  Left: 15 bones over frames 0-166, 21 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-166, 19 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: 1 other snap(s), one-frame jumps that aren't dropouts: 108
+  After: Frames to check: 108
+Left IK hand: 24 key(s) given the same sign as the one before
+Right IK hand: 21 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (166): fine (0.0 deg)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 166
+Original Length: 166 frames
+
+Shift Point: 21 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 145
+New Length: 145 frames
+
+Total Keyframes Shifted: 253123
+Keyframes Dropped Before Frame 0: 47708
+Actions Processed: 4
+Original Range: 1 - 145 (145 frames)
+New Range:      1 - 127 (127 frames)
+New End Point:  127
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 107 to 127
+Frame Change:   -18 frames
+Keyframes Deleted After End: 34737
+
