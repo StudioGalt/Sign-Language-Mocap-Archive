@@ -1,0 +1,75 @@
+End Frame Adjustment Report
+Generated from: SG ASL Elaborate 2026-12-8
+Blender Version: 5.3.0
+File: SG ASL Elaborate 2026-12-8 Retargeted.blend
+Frame Range: 1 - 179
+Auto Cleanup (Antigravity Pilot): no glove dropouts; IK hand flips fixed: 19 key sign(s); trim markers 17..170
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg, step-pops 15+ deg):
+  Left: 15 bones over frames 0-179, 17 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-179, 34 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: 5 other snap(s), one-frame jumps that aren't dropouts: 123, 124, 125, 126, 127
+  After: Frames to check: 123-127
+  After: No dropouts
+  After: 1 other snap(s), one-frame jumps that aren't dropouts: 23
+  After: Frames to check: 23
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 19 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (179): fine (0.0 deg)
+Hold Off Hand: skipped (quiet L ratio 0.713, disp 34.7 cm vs 37.3 cm)
+Suggested Trim markers [learned(n=34)]: Suggested Start at 17 (trim -16), Suggested End at 170 (trim -9)
+Hidden reference rig(s): Reference
+
+Original Range: 1 - 179 (179 frames)
+New Range:      1 - 170 (170 frames)
+New End Point:  170
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 150 to 170
+Frame Change:   -9 frames
+Keyframes Deleted After End: 24738
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 170
+Original Length: 170 frames
+
+Shift Point: 17 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 153
+New Length: 153 frames
+
+Total Keyframes Shifted: 253281
+Keyframes Dropped Before Frame 0: 43286
+Actions Processed: 4
+Apply Raw-Matched Pose (L @ frame 36): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 36): SG ASL New Year Day 2024-12-31 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 48): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 48): SG ASL New Year Day 2024-12-31 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 59): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 59): SG ASL Face 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 72): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 72): SG ASL Face 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 82): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 82): SG ASL Fabric 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 102): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 102): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 116): SG ASL Fabricate 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 116): SG ASL Gaffe Var 2026-11-27 @ 100% (marker only, within 0.0 deg)
+
