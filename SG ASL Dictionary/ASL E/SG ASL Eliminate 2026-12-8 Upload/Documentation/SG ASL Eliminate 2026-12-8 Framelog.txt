@@ -1,0 +1,71 @@
+End Frame Adjustment Report
+Generated from: SG ASL Eliminate 2026-12-8
+Blender Version: 5.3.0
+File: SG ASL Eliminate 2026-12-8 Retargeted.blend
+Frame Range: 1 - 101
+Hold Off Hand (L): frames 1-101, 10 hand keys, 24 finger bones rested, cleared 250 stale key(s) in 2-100
+
+Auto Cleanup (Antigravity Pilot): no glove dropouts; IK hand flips fixed: 9 key sign(s); off-hand held (L); trim markers 8..92
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg, step-pops 15+ deg):
+  Left: 15 bones over frames 0-101, 1 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  Right: 15 bones over frames 0-101, 29 snap(s), 0 dropout(s), 0 frames repaired, smoothed (1)
+  After: No dropouts
+  After: Frames to check: none
+  After: No dropouts
+  After: Frames to check: none
+Left IK hand: 0 key(s) given the same sign as the one before
+Right IK hand: 9 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (101): fine (0.0 deg)
+Hold Off Hand (L): auto-applied on layer 3 (ratio 0.205, quiet disp 8.6 cm vs 32.8 cm)
+Suggested Trim markers [learned(n=34)]: Suggested Start at 8 (trim -7), Suggested End at 92 (trim -9)
+Hidden reference rig(s): Reference
+
+Original Range: 1 - 101 (101 frames)
+New Range:      1 - 92 (92 frames)
+New End Point:  92
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 72 to 92
+Frame Change:   -9 frames
+Keyframes Deleted After End: 24988
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 92
+Original Length: 92 frames
+
+Shift Point: 8 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 84
+New Length: 84 frames
+
+Total Keyframes Shifted: 169283
+Keyframes Dropped Before Frame 0: 33386
+Actions Processed: 4
+Apply Raw-Matched Pose (R @ frame 27): SG ASL New Year Resolution 2025-1-1 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 50): SG ASL Gaffe 2026-11-27 @ 100% (marker only, within 0.0 deg)
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 101
+Original Length: 101 frames
+
+Shift Point: 9 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 92
+New Length: 92 frames
+
+Total Keyframes Shifted: 183675
+Keyframes Dropped Before Frame 0: 34486
+Actions Processed: 4
+Apply Raw-Matched Pose (R @ frame 26): SG ASL Eighties 2026-11-21 @ 65% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 49): SG ASL Eightteen 2026-11-21 @ 100% (marker only, within 0.0 deg)
+
