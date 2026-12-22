@@ -1,0 +1,105 @@
+End Frame Adjustment Report
+Generated from: SG ASL Eloquent 2026-12-8
+Blender Version: 5.3.0
+File: SG ASL Eloquent 2026-12-8 Retargeted.blend
+Frame Range: 1 - 181
+Auto Cleanup (Antigravity Pilot): hand flicks fixed: L 17 step-pop(s) (19 frames); R 9 step-pop(s) (18 frames); IK hand flips fixed: 39 key sign(s); trim markers 15..166
+Fix Hand Flicks (layer 1, snap above 2 deg/frame, dropouts snap 6+ deg, spikes 8/25 deg, step-pops 15+ deg):
+  Left: 15 bones over frames 0-181, 40 snap(s), 0 dropout(s), 19 frames repaired, 17 step-pop(s) eased, smoothed (1)
+  Right: 15 bones over frames 0-181, 45 snap(s), 0 dropout(s), 18 frames repaired, 9 step-pop(s) eased, smoothed (1)
+  After: No dropouts
+  After: 4 other snap(s), one-frame jumps that aren't dropouts: 82, 83, 103, 104
+  After: Frames to check: 82-83, 103-104
+  After: No dropouts
+  After: 6 other snap(s), one-frame jumps that aren't dropouts: 83, 84, 85, 86, 87, 110
+  After: Frames to check: 83-87, 110
+Left IK hand: 29 key(s) given the same sign as the one before
+Right IK hand: 10 key(s) given the same sign as the one before
+Neutral fingers on the first frame (1): fine (0.0 deg)
+Neutral fingers on the last frame (181): fine (0.0 deg)
+Hold Off Hand: skipped (quiet L ratio 0.909, disp 41.2 cm vs 42.5 cm)
+Suggested Trim markers [learned(n=34)]: Suggested Start at 15 (trim -14), Suggested End at 166 (trim -15)
+Hidden reference rig(s): Reference
+
+Original Range: 1 - 181 (181 frames)
+New Range:      1 - 166 (166 frames)
+New End Point:  166
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 146 to 166
+Frame Change:   -15 frames
+Keyframes Deleted After End: 31338
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 166
+Original Length: 166 frames
+
+Shift Point: 15 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 151
+New Length: 151 frames
+
+Total Keyframes Shifted: 248782
+Keyframes Dropped Before Frame 0: 41086
+Actions Processed: 4
+Apply Raw-Matched Pose (L @ frame 32): SG ASL Gain Alt 2026-11-27 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 32): SG ASL Fabulous Alt 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 63): SG ASL Facetime 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 63): SG ASL Facetime 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 79): SG ASL Economy 2026-11-21 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 79): SG ASL Gaffe Var 2026-11-27 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 109): SG ASL Facetime 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 109): SG ASL Facetime 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Original Range: 1 - 181 (181 frames)
+New Range:      1 - 165 (165 frames)
+New End Point:  165
+Last Frame:     neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend Out:      frame 145 to 165
+Frame Change:   -16 frames
+Keyframes Deleted After End: 32438
+
+Animation Shift Report
+====================
+
+Original Frame Range: 1 - 165
+Original Length: 165 frames
+
+Shift Point: 16 frames
+Frame 1: neutral pose (built-in (Superset neutral)), within 0.0 deg
+Blend In: frame 1 to 20
+
+New Frame Range: 1 - 149
+New Length: 149 frames
+
+Total Keyframes Shifted: 247682
+Keyframes Dropped Before Frame 0: 42186
+Actions Processed: 4
+Apply Raw-Matched Pose (L @ frame 31): SG ASL Gain Alt 2026-11-27 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 31): SG ASL Efficient Other 2026-11-21 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 62): SG ASL Effort Var 2026-11-21 @ 65% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 62): SG ASL Facetime 2026-11-26 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 78): SG ASL Ecstatic 2026-11-21 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 78): SG ASL Educator Alt 2026-11-21 @ 100% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (L @ frame 108): SG ASL Effort Var 2026-11-21 @ 65% (marker only, within 0.0 deg)
+
+Apply Raw-Matched Pose (R @ frame 108): SG ASL Fabricate 2026-11-26 @ 65% (marker only, within 0.0 deg)
+
+Hold Off Hand (L): frames 1-30, 2 hand keys, 24 finger bones rested, cleared 250 stale key(s) in 2-30
+
